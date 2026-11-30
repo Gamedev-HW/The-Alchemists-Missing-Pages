@@ -5,7 +5,8 @@ namespace PotionLab
 {
     /// <summary>
     /// SERVE: checks the cauldron against the current recipe. A good potion fills the vial and moves on to the next
-    /// recipe; a bad one fizzles and the student explains what went wrong. Either way the cauldron is emptied.
+    /// recipe (after the last one, LevelSession finishes the level); a bad one fizzles and the student explains what
+    /// went wrong. Either way the cauldron is emptied.
     /// </summary>
     public class ServePotion : ButtonAction
     {
@@ -36,7 +37,6 @@ namespace PotionLab
 
         [Header("Messages")]
         [SerializeField] string emptyMessage = "The cauldron is empty.";
-        [SerializeField] string allDoneMessage = "You brewed every recipe in the book! Starting over.";
 
         public override BrewActionId? Button => BrewActionId.Serve;
 
@@ -73,7 +73,7 @@ namespace PotionLab
             yield return new WaitForSeconds(celebrateSeconds);
 
             vial.Clear();
-            if (recipeBook.Advance()) Say(allDoneMessage);
+            recipeBook.Advance();
         }
 
         IEnumerator Fail(string problem)

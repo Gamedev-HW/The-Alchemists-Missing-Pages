@@ -44,6 +44,8 @@ namespace PotionLab.EditorTools
 
             Dictionary<string, Object> byName = new SceneContext(data).AssetsByFieldName();
             var services = new List<Object> { recipeBook };
+            var session = Object.FindAnyObjectByType<LevelSession>();
+            if (session != null) services.Add(session);   // the live event's level goes into its menu
             foreach (MonoBehaviour component in Build(game.transform, room.transform, data)) Wiring.AutoWire(component, byName, services);
 
             Scene scene = SceneManager.GetActiveScene();

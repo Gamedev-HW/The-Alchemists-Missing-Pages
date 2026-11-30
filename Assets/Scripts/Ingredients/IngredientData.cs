@@ -22,6 +22,9 @@ namespace PotionLab
         public Sprite heated;
         public Sprite slicedHeated;
 
+        /// <summary>The id recipes, laws and the live config use; the asset's name if the id was left empty.</summary>
+        public string Id => string.IsNullOrEmpty(id) ? name : id;
+
         public bool Allows(Prep prep)
         {
             return canBe.Includes(prep);

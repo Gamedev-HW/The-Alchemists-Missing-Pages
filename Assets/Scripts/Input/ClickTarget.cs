@@ -9,6 +9,10 @@ namespace PotionLab
     public class ClickTarget : MonoBehaviour, IClickable
     {
         [SerializeField] GameEvent clicked;
+        [Tooltip("What this object is for the tutorial, which only allows the click the recipe needs next.")]
+        [SerializeField] ClickKind kind = ClickKind.Other;
+
+        public PlayerClick Click => PlayerClick.On(kind);
 
         public void OnClick()
         {

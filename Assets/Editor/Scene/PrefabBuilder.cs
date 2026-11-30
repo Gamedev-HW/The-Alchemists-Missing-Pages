@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace PotionLab.EditorTools
 {
-    /// <summary>Saves the two prefabs: a shelf item (one per ingredient on the shelf) and the floating held ingredient.</summary>
+    /// <summary>
+    /// Saves the prefabs: a shelf item (one per ingredient on the shelf), the floating held ingredient and the cauldron
+    /// explosion (Particle Systems, see ExplosionBuilder).
+    /// </summary>
     public static class PrefabBuilder
     {
         const string Folder = "Assets/Prefabs";
@@ -13,6 +16,7 @@ namespace PotionLab.EditorTools
             AssetFiles.EnsureFolder(Folder);
             context.shelfItemPrefab = BuildShelfItem(context.data);
             context.Add(BuildHeldIngredient(context.data));
+            context.explosionPrefab = ExplosionBuilder.Build();
         }
 
         static ShelfItem BuildShelfItem(GameData data)
@@ -21,8 +25,13 @@ namespace PotionLab.EditorTools
             root.gameObject.AddComponent<SpriteRenderer>().sortingOrder = 11;
             root.gameObject.AddComponent<BoxCollider2D>();
             SpriteRenderer glow = SceneFactory.Sprite("Glow", root, null, 0f, 0f, 10);
+            // the padlock on ingredients a level doesn't use
+            SpriteRenderer padlock = SceneFactory.Sprite("Lock", root, ArtFinder.FindSprite("ui_lock"), 0f, 0.8f, 12);
+            padlock.transform.localScale = new Vector3(0.75f, 0.75f, 1f);
+            padlock.enabled = false;
             var item = root.gameObject.AddComponent<ShelfItem>();
             Wiring.Set(item, "glow", glow);
+            Wiring.Set(item, "lockIcon", padlock);
             Wiring.Set(item, "clicked", data.shelfItemClicked);
             return Save(root.gameObject, "ShelfItem").GetComponent<ShelfItem>();
         }

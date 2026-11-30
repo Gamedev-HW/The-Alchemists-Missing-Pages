@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea9fe003c3d1b241910eddb5355c187, type: 3}
+  m_Name: 3_LastPageElixir
+  m_EditorClassIdentifier: Assembly-CSharp::PotionLab.RecipeData
+  potionName: Last Page Elixir
+  bookText: '1. POUR to the silver band.
+
+    2. Griffin Feather, Star Essence and
+    Ember Root - the Feather SLICED, the Essence HEATED, the Root ~~~~~~~~ (torn).
+
+    3.
+    Then Nightbell Leaves, raw, and a SLICED Moonstone.
+
+    4. MIX three times and
+    SERVE.
+
+
+    Only the Laws of the Cauldron remember the right order.'
+  pourMin: 0.4
+  pourMax: 0.62
+  steps:
+  - ingredient: {fileID: 11400000, guid: 7352376035f81b74b8c493d11a8d0dab, type: 2}
+    prep: 1
+  - ingredient: {fileID: 11400000, guid: d58df1e5ab867564cbe22173c02ab235, type: 2}
+    prep: 2
+  - ingredient: {fileID: 11400000, guid: 770490b717c4ece4fb3a9b0abcfeb4e7, type: 2}
+    prep: 3
+  - ingredient: {fileID: 11400000, guid: f6cbf6e6befd7d047ae610921261ca83, type: 2}
+    prep: 0
+  - ingredient: {fileID: 11400000, guid: 1d25f4fe0df244248839c06c1697fe97, type: 2}
+    prep: 1
+  orderMatters: 1
+  mixTimes: 3
+  potionColor: {r: 1, g: 0.8235294, b: 0.47843137, a: 1}

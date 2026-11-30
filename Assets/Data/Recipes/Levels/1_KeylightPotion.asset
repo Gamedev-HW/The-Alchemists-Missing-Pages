@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea9fe003c3d1b241910eddb5355c187, type: 3}
+  m_Name: 1_KeylightPotion
+  m_EditorClassIdentifier: Assembly-CSharp::PotionLab.RecipeData
+  potionName: Keylight Potion
+  bookText: '1. POUR to the silver band.
+
+    2. Moonstone and Nightbell Leaves,
+    both SLICED. (The corner is torn off just where it said which goes in first.)
+
+    3.
+    A spoon of Sun Honey, just as it is.
+
+    4. MIX twice and SERVE.
+
+
+    The order
+    matters!'
+  pourMin: 0.4
+  pourMax: 0.62
+  steps:
+  - ingredient: {fileID: 11400000, guid: f6cbf6e6befd7d047ae610921261ca83, type: 2}
+    prep: 1
+  - ingredient: {fileID: 11400000, guid: 1d25f4fe0df244248839c06c1697fe97, type: 2}
+    prep: 1
+  - ingredient: {fileID: 11400000, guid: 1f0b40d24a07ccc41aee8b1f66ec9d9b, type: 2}
+    prep: 0
+  orderMatters: 1
+  mixTimes: 2
+  potionColor: {r: 0.9098039, g: 0.84705883, b: 1, a: 1}

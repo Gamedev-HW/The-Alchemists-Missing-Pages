@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea9fe003c3d1b241910eddb5355c187, type: 3}
+  m_Name: 3_DragonfireSeal
+  m_EditorClassIdentifier: Assembly-CSharp::PotionLab.RecipeData
+  potionName: Dragonfire Seal
+  bookText: '1. POUR to the silver band.
+
+    2. Bog Berries, HEATED, and Sun Honey
+    as it is.
+
+    3. Dragon Scale, SLICED and HEATED; Amber Resin, HEATED.
+
+    4.
+    Frost Lily, SLICED; Glowcap Mushrooms, HEATED.
+
+    5. MIX four times and SERVE.
+
+
+    Every
+    pair here has a Law - break one and the seal blows up.'
+  pourMin: 0.4
+  pourMax: 0.62
+  steps:
+  - ingredient: {fileID: 11400000, guid: 08c047edd44ec5f45b6e39edf87bae7a, type: 2}
+    prep: 2
+  - ingredient: {fileID: 11400000, guid: 1f0b40d24a07ccc41aee8b1f66ec9d9b, type: 2}
+    prep: 0
+  - ingredient: {fileID: 11400000, guid: 6b6cb16fd5c4800409a179670adeb1a9, type: 2}
+    prep: 3
+  - ingredient: {fileID: 11400000, guid: acc1d5b58646c094d98fdfa69323fb49, type: 2}
+    prep: 2
+  - ingredient: {fileID: 11400000, guid: a6e9a9a760b886d4896e08a0293f5993, type: 2}
+    prep: 1
+  - ingredient: {fileID: 11400000, guid: 35113693a16c41445a058c0e12473d02, type: 2}
+    prep: 2
+  orderMatters: 1
+  mixTimes: 4
+  potionColor: {r: 1, g: 0.47843137, b: 0.22745098, a: 1}

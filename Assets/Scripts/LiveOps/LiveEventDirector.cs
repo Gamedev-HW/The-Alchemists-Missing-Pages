@@ -1,18 +1,30 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 
 namespace PotionLab
 {
     /// <summary>
-    /// Runs the live event that is on today (if any): adds its recipe to the book, tints the room and lets the student
-    /// announce it. Everything about the event comes from the live config, so a new event needs no new code.
+    /// Runs the live event that is on today (if any) as a special level: builds it from the live config (its recipe,
+    /// its shelf, its laws) and puts it in the level menu through LevelSession. While that level is played the room
+    /// takes the event's colour, and brewing its potion gets the event's success line. Everything about the event comes
+    /// from the live config, so a new event needs no new code.
     /// </summary>
     public class LiveEventDirector : MonoBehaviour
     {
         [SerializeField] LiveConfigEvent configLoaded;
-        [SerializeField] RecipeBook recipeBook;
-        [Tooltip("Every ingredient, so recipes in the config can name them by id.")]
+        [SerializeField] LevelEvent levelStarted;
+        [SerializeField] LevelSession session;
+        [Tooltip("Every ingredient, so the config can name them by id.")]
         [SerializeField] IngredientData[] ingredients = new IngredientData[0];
+
+        [Header("The event's level")]
+        [Tooltip("Shown on its button before the event's title.")]
+        [SerializeField] string difficulty = "Live Event";
+        [Tooltip("Added to its button; {0} = the last day of the event.")]
+        [SerializeField] string lastDayFormat = "until {0:d MMM}";
+        [Tooltip("The room's colour in every other level.")]
+        [SerializeField] Color normalRoom = Color.white;
 
         [Header("Events")]
         [SerializeField] TextEvent speech;
@@ -21,22 +33,25 @@ namespace PotionLab
         [SerializeField] ColorEvent roomMood;
 
         [Header("Testing")]
-        [Tooltip("Pretend today is this date (UTC), e.g. 2026-12-24, to try an event before it starts. Empty = really today.")]
+        [Tooltip("Pretend today is this date (UTC), e.g. 2026-12-21, to try an event before it starts. Empty = really today.")]
         [SerializeField] string pretendDate = "";
 
         LiveEvent running;
-        RecipeData eventRecipe;
+        LevelData eventLevel;
+        bool roomTinted;
 
         void OnEnable()
         {
             configLoaded.Raised += OnConfigLoaded;
             potionBrewed.Raised += OnPotionBrewed;
+            levelStarted.Raised += OnLevelStarted;
         }
 
         void OnDisable()
         {
             configLoaded.Raised -= OnConfigLoaded;
             potionBrewed.Raised -= OnPotionBrewed;
+            levelStarted.Raised -= OnLevelStarted;
         }
 
         void OnConfigLoaded(LiveConfig config)
@@ -44,24 +59,43 @@ namespace PotionLab
             running = FindRunningEvent(config, Today());
             if (running == null) return;
 
-            journal.Raise("LIVE EVENT: " + running.title);
-            AddEventRecipe();
-            if (!string.IsNullOrEmpty(running.roomTint) && ColorUtility.TryParseHtmlString(running.roomTint, out Color tint)) roomMood.Raise(tint);
-            if (!string.IsNullOrEmpty(running.startMessage)) speech.Raise(running.startMessage);
+            eventLevel = LiveLevelFactory.Create(running, ingredients, difficulty, LastDay(running), out string problem);
+            if (eventLevel == null)
+            {
+                Debug.LogWarning($"[Potion Lab] Live event '{running.id}' has no level: {problem}.");
+                return;
+            }
+            session.SetEventLevel(eventLevel);
+            journal.Raise($"LIVE EVENT: {running.title} - a special level is open in the level menu");
         }
 
-        void AddEventRecipe()
+        /// <summary>The room takes the event's colour in the event's level, and its normal colour everywhere else.</summary>
+        void OnLevelStarted(LevelData level)
         {
-            if (running.recipe == null || running.recipe.steps.Length == 0) return;
-            eventRecipe = LiveRecipeFactory.Create(running.recipe, ingredients, out string problem);
-            if (eventRecipe != null) recipeBook.Insert(eventRecipe);
-            else Debug.LogWarning($"[Potion Lab] The recipe of live event '{running.id}' was skipped: {problem}.");
+            bool isEventLevel = eventLevel != null && level == eventLevel;
+            if (isEventLevel && !string.IsNullOrEmpty(running.roomTint) && ColorUtility.TryParseHtmlString(running.roomTint, out Color tint))
+            {
+                roomMood.Raise(tint);
+                roomTinted = true;
+            }
+            else if (!isEventLevel && roomTinted)
+            {
+                roomMood.Raise(normalRoom);
+                roomTinted = false;
+            }
         }
 
         void OnPotionBrewed()
         {
-            bool brewedEventRecipe = eventRecipe != null && recipeBook.Current == eventRecipe;
-            if (brewedEventRecipe && !string.IsNullOrEmpty(running.successMessage)) speech.Raise(running.successMessage);
+            bool inEventLevel = eventLevel != null && session.Current == eventLevel;
+            if (inEventLevel && !string.IsNullOrEmpty(running.successMessage)) speech.Raise(running.successMessage);
+        }
+
+        /// <summary>"until 14 Jan" - the end time is exclusive, so the last day is the one before it.</summary>
+        string LastDay(LiveEvent liveEvent)
+        {
+            if (!LiveEvent.TryParseUtc(liveEvent.endUtc, out DateTime end)) return "";
+            return string.Format(CultureInfo.InvariantCulture, lastDayFormat, end.AddSeconds(-1));
         }
 
         DateTime Today()

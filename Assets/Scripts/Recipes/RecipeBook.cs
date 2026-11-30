@@ -4,19 +4,36 @@ using UnityEngine;
 
 namespace PotionLab
 {
-    /// <summary>The recipes of this level, in order, and which one the player is brewing now.</summary>
+    /// <summary>The recipes of the level being played, in order, and which one the player is brewing now.</summary>
     public class RecipeBook : MonoBehaviour
     {
-        [Tooltip("Brewed in this order. After the last one the book starts again.")]
+        [Tooltip("Brewed in this order. LevelSession replaces them with the level's recipes when a level starts.")]
         [SerializeField] RecipeData[] recipes = new RecipeData[0];
 
         int index;
 
         public event Action Changed;
+        /// <summary>Raised once the last recipe of the book has been brewed.</summary>
+        public event Action Finished;
 
-        public RecipeData Current => recipes.Length > 0 ? recipes[index] : null;
-        public int Number => index + 1;
+        /// <summary>The recipe to brew now, or null when the book is empty or finished.</summary>
+        public RecipeData Current => index < recipes.Length ? recipes[index] : null;
+        public bool IsFinished => recipes.Length > 0 && index >= recipes.Length;
+        public int Number => Mathf.Min(index + 1, recipes.Length);
         public int Count => recipes.Length;
+
+        /// <summary>Starts a new book (a level's recipes) from its first recipe.</summary>
+        public void Load(IEnumerable<RecipeData> levelRecipes)
+        {
+            var list = new List<RecipeData>();
+            foreach (RecipeData recipe in levelRecipes)
+            {
+                if (recipe != null) list.Add(recipe);
+            }
+            recipes = list.ToArray();
+            index = 0;
+            Changed?.Invoke();
+        }
 
         /// <summary>
         /// Adds a recipe (e.g. a live event's) and makes it the current one. Once it's brewed, the book carries on
@@ -30,13 +47,15 @@ namespace PotionLab
             Changed?.Invoke();
         }
 
-        /// <summary>Moves on to the next recipe. Returns true when the book starts over from the first one.</summary>
+        /// <summary>Moves on to the next recipe. Returns true (and raises Finished) when that was the last one.</summary>
         public bool Advance()
         {
-            if (recipes.Length == 0) return false;
-            index = (index + 1) % recipes.Length;
+            if (recipes.Length == 0 || IsFinished) return false;
+            index++;
             Changed?.Invoke();
-            return index == 0;
+            if (!IsFinished) return false;
+            Finished?.Invoke();
+            return true;
         }
     }
 }

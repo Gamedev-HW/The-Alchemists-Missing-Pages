@@ -1,5 +1,5 @@
-// Generated from the art build metadata (tools/gen_unity_meta.py). Do not edit by hand.
 // What the importer needs to know about the art pack: the sprite sheets, the ingredients and every file name.
+// The tutorial icons (ui_guide_arrow, ui_guide_ring, ui_lock) are painted in Unity by IconPainter.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -78,7 +78,7 @@ namespace PotionLab.EditorTools
             new Ingredient("sun_honey", "Sun Honey", "דבש שמש", "#FFBF2A", true),
         };
 
-        /// <summary>Every PNG in the art pack (163 files). The import settings are applied to these names wherever they are in Assets.</summary>
+        /// <summary>Every PNG in the art pack (166 files). The import settings are applied to these names wherever they are in Assets.</summary>
         public static readonly HashSet<string> ArtNames = new HashSet<string>
         {
             "bg_lab", "cauldron_back", "cauldron_front", "cauldron_mask",
@@ -122,6 +122,7 @@ namespace PotionLab.EditorTools
             "wiz_mouth_grin", "wiz_mouth_open", "wiz_mouth_smile", "wiz_mouth_worried",
             "wiz_pupils", "wizard_cast_pot", "wizard_cast_spot", "wizard_happy",
             "wizard_idle", "wizard_oops", "wizard_stir",
+            "ui_guide_arrow", "ui_guide_ring", "ui_lock",
         };
 
         public static bool IsArt(string name)

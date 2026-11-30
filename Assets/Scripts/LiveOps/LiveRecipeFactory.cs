@@ -41,7 +41,7 @@ namespace PotionLab
             return recipe;
         }
 
-        static IngredientData FindIngredient(IReadOnlyList<IngredientData> ingredients, string id)
+        public static IngredientData FindIngredient(IReadOnlyList<IngredientData> ingredients, string id)
         {
             foreach (IngredientData ingredient in ingredients)
             {

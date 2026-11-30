@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace PotionLab
 {
-    /// <summary>POUR: the kettle flies in and pours base liquid until the player presses STOP or the cauldron is full.</summary>
+    /// <summary>
+    /// POUR: the kettle flies in and pours base liquid until the player presses STOP or the cauldron is full.
+    /// In the tutorial it pours slower and stops by itself inside the silver band (see SetAutoStop).
+    /// </summary>
     public class PourBaseLiquid : ButtonAction
     {
         [SerializeField] Cauldron cauldron;
@@ -27,6 +30,10 @@ namespace PotionLab
         [SerializeField] EffectSpec splash = new EffectSpec("fx_splash", 44, 0.6f, 0.2f);
         [SerializeField] float secondsBetweenSplashes = 0.5f;
 
+        [Header("Guided pour (tutorial)")]
+        [Tooltip("While the pour stops by itself, the liquid flows this much slower, so the player can watch the gauge.")]
+        [SerializeField, Range(0.1f, 1f)] float guidedSpeedFactor = 0.6f;
+
         [Header("Messages")]
         [SerializeField] string tooMuchMessage = "Whoa, that's a lot of liquid...";
         [SerializeField] string tooLittleMessage = "Is that enough liquid?";
@@ -35,9 +42,17 @@ namespace PotionLab
         [SerializeField] string journalLine = "POUR -> base liquid at {0}%";
 
         bool stopRequested;
+        float? autoStopLevel;
 
         public override BrewActionId? Button => BrewActionId.Pour;
         public override BrewActionId? StopButton => BrewActionId.StopPour;
+        public bool IsPouring { get; private set; }
+
+        /// <summary>Makes every pour stop by itself at this level (the tutorial uses the middle of the silver band). null = normal.</summary>
+        public void SetAutoStop(float? level)
+        {
+            autoStopLevel = level;
+        }
 
         protected override void OnButtonPressed(BrewActionId id)
         {
@@ -77,10 +92,15 @@ namespace PotionLab
 
         IEnumerator PourUntilStopped()
         {
+            const float closeEnough = 0.0001f;
+            float limit = autoStopLevel ?? 1f;
+            float speed = autoStopLevel.HasValue ? pourSpeed * guidedSpeedFactor : pourSpeed;
             float untilSplash = 0f;
-            while (!stopRequested && !cauldron.IsFull)
+            IsPouring = true;
+            while (!stopRequested && cauldron.Level < limit - closeEnough)
             {
-                cauldron.AddLiquid(pourSpeed * Time.deltaTime, liquidColor);
+                // never past the limit, so a guided pour can't overflow the silver band
+                cauldron.AddLiquid(Mathf.Min(speed * Time.deltaTime, limit - cauldron.Level), liquidColor);
                 untilSplash -= Time.deltaTime;
                 if (untilSplash <= 0f)
                 {
@@ -89,6 +109,7 @@ namespace PotionLab
                 }
                 yield return null;
             }
+            IsPouring = false;
         }
 
         void Report()

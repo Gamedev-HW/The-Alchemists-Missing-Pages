@@ -10,6 +10,7 @@ namespace PotionLab
         [SerializeField] Text label;
         [Tooltip("{0} = recipe number, {1} = number of recipes, {2} = potion name.")]
         [SerializeField] string format = "Recipe {0}/{1}:  {2}";
+        [SerializeField] string finishedText = "Every potion in the book is brewed!";
 
         void OnEnable()
         {
@@ -25,7 +26,8 @@ namespace PotionLab
         void Show()
         {
             RecipeData recipe = recipeBook.Current;
-            label.text = recipe != null ? string.Format(format, recipeBook.Number, recipeBook.Count, recipe.potionName) : "";
+            if (recipeBook.IsFinished) label.text = finishedText;
+            else label.text = recipe != null ? string.Format(format, recipeBook.Number, recipeBook.Count, recipe.potionName) : "";
         }
     }
 }

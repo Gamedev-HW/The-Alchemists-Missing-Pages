@@ -5,14 +5,15 @@ namespace PotionLab
 {
     /// <summary>
     /// The three round buttons. Shows the ingredient's actions while one is held and the cauldron's otherwise,
-    /// greys them out while an action runs, and turns POUR into STOP while pouring.
-    /// Pressing a button only raises an event; the actions listen for it.
+    /// greys them out while an action runs, and turns POUR into STOP while pouring. In the tutorial, buttons the
+    /// ClickGate doesn't allow right now are greyed out too. Pressing a button only raises an event; the actions listen.
     /// </summary>
     public class ActionBarView : MonoBehaviour
     {
         [SerializeField] Workbench workbench;
         [SerializeField] ActionRunner runner;
         [SerializeField] BrewActionEvent buttonPressed;
+        [SerializeField] ClickGate gate;
 
         [Header("Buttons, left to right")]
         [SerializeField] Button[] buttons = new Button[3];
@@ -30,14 +31,16 @@ namespace PotionLab
         [SerializeField] Sprite stopButton;
 
         BrewActionId[] shown;
+        BrewActionId[] current;
 
         void Awake()
         {
             shown = new BrewActionId[buttons.Length];
+            current = cauldronActions;
             for (int i = 0; i < buttons.Length; i++)
             {
                 int slot = i;
-                buttons[i].onClick.AddListener(() => buttonPressed.Raise(shown[slot]));
+                buttons[i].onClick.AddListener(() => Press(shown[slot]));
             }
         }
 
@@ -45,6 +48,7 @@ namespace PotionLab
         {
             workbench.Changed += Refresh;
             runner.RunningChanged += Refresh;
+            if (gate != null) gate.Changed += Refresh;
             Refresh();
         }
 
@@ -52,19 +56,44 @@ namespace PotionLab
         {
             workbench.Changed -= Refresh;
             runner.RunningChanged -= Refresh;
+            if (gate != null) gate.Changed -= Refresh;
+        }
+
+        /// <summary>The button for this action as the bar shows it now (POUR while it is STOP, too), or null.</summary>
+        public RectTransform ButtonFor(BrewActionId action)
+        {
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                if (shown[i] == action || current[i] == action) return (RectTransform)buttons[i].transform;
+            }
+            return null;
+        }
+
+        /// <summary>The plaque (the label) above that button, or null. The tutorial's arrow points above it.</summary>
+        public RectTransform LabelFor(BrewActionId action)
+        {
+            RectTransform button = ButtonFor(action);
+            int slot = button != null ? System.Array.IndexOf(buttons, button.GetComponent<Button>()) : -1;
+            return slot >= 0 ? plaques[slot].rectTransform : null;
+        }
+
+        void Press(BrewActionId action)
+        {
+            if (gate == null || gate.TryPass(PlayerClick.OnButton(action))) buttonPressed.Raise(action);
         }
 
         void Refresh()
         {
-            BrewActionId[] actions = workbench.IsHolding ? ingredientActions : cauldronActions;
+            current = workbench.IsHolding ? ingredientActions : cauldronActions;
             BrewAction running = runner.Running;
             for (int i = 0; i < buttons.Length; i++)
             {
-                BrewActionId action = actions[i];
+                BrewActionId action = current[i];
                 bool canStop = running != null && running.Button == action && running.StopButton.HasValue;
                 shown[i] = canStop ? running.StopButton.Value : action;
                 plaques[i].sprite = PlaqueFor(shown[i]);
-                buttons[i].interactable = running == null || canStop;
+                bool allowed = gate == null || gate.Allows(PlayerClick.OnButton(shown[i]));
+                buttons[i].interactable = (running == null || canStop) && allowed;
                 ((Image)buttons[i].targetGraphic).sprite = canStop ? stopButton : normalButton;
             }
         }

@@ -7,8 +7,8 @@ using UnityEngine;
 namespace PotionLab.EditorTools
 {
     /// <summary>
-    /// Creates the data assets: the animation library, the 12 ingredients, sample recipes, the two spells and the event
-    /// assets. Existing recipes and spells are never overwritten, so your own edits are kept.
+    /// Creates the data assets: the animation library, the 12 ingredients, sample recipes, the four levels, the two
+    /// spells and the event assets. Existing recipes, levels and spells are never overwritten, so your own edits are kept.
     /// </summary>
     public static class GameDataBuilder
     {
@@ -72,7 +72,9 @@ namespace PotionLab.EditorTools
             }
 
             if (AssetFiles.FindAll<RecipeData>().Count == 0) SampleRecipes.Create(folder + "/Recipes", data.ingredients);
+            SampleLevels.CreateMissing(folder, data.ingredients);
             data.recipes = AssetFiles.FindAll<RecipeData>().ToArray();
+            data.levels = AssetFiles.FindAll<LevelData>().ToArray();
 
             data.slice = Spell(folder + "/Spells/Slice.asset", SpellPresets.Slice);
             data.heat = Spell(folder + "/Spells/Heat.asset", SpellPresets.Heat);
@@ -86,6 +88,9 @@ namespace PotionLab.EditorTools
             data.potionFailed = AssetFiles.LoadOrCreate<GameEvent>(events + "Potion Failed.asset");
             data.speech = AssetFiles.LoadOrCreate<TextEvent>(events + "Student Says.asset");
             data.journal = AssetFiles.LoadOrCreate<TextEvent>(events + "Journal Entry.asset");
+            data.levelStarted = AssetFiles.LoadOrCreate<LevelEvent>(events + "Level Started.asset");
+            data.levelCompleted = AssetFiles.LoadOrCreate<LevelEvent>(events + "Level Completed.asset");
+            data.cauldronExploded = AssetFiles.LoadOrCreate<GameEvent>(events + "Cauldron Exploded.asset");
             data.configLoaded = AssetFiles.LoadOrCreate<LiveConfigEvent>(events + "Live Config Loaded.asset");
             data.roomMood = AssetFiles.LoadOrCreate<ColorEvent>(events + "Room Mood.asset");
             data.builtInLiveConfig = BuiltInLiveConfig(folder + "/LiveOps/live-config-default.json");

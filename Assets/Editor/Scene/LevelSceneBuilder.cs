@@ -25,6 +25,8 @@ namespace PotionLab.EditorTools
                 EditorUtility.DisplayDialog("Potion Lab", "Run 'Potion Lab > 1 - Set Up Assets' first.", "OK");
                 return;
             }
+            // the tutorial arrow, its ring and the padlock, in case Set Up Assets ran before they existed
+            IconPainter.PaintMissing();
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             if (File.Exists(ScenePath) &&
                 !EditorUtility.DisplayDialog("Potion Lab", ScenePath + " already exists. Build it again from scratch?", "Rebuild", "Cancel")) return;
@@ -42,6 +44,7 @@ namespace PotionLab.EditorTools
 
             EditorSceneManager.SaveScene(scene);
             PlayerSettingsSetup.AddSceneToBuild(ScenePath);
+            LevelValidation.Run(false);
             Debug.Log("[Potion Lab] The level is ready in " + ScenePath + ". Press Play.");
         }
 
@@ -74,6 +77,8 @@ namespace PotionLab.EditorTools
             camera.orthographicSize = ScreenFitter.DesignHeight / ScreenFitter.PixelsPerUnit / 2f;   // half the scene height: 5.4
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
+            // shakes when the cauldron explodes (its event is wired by name)
+            if (camera.GetComponent<CameraShake>() == null) camera.gameObject.AddComponent<CameraShake>();
             return camera;
         }
 

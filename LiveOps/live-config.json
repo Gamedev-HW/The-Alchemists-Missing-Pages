@@ -1,12 +1,12 @@
 {
-  "version": 2,
+  "version": 3,
   "events": [
     {
       "id": "winter-solstice-2026",
       "title": "Winter Solstice",
       "startUtc": "2026-12-21T00:00:00Z",
       "endUtc": "2026-12-23T00:00:00Z",
-      "startMessage": "The longest night of the year! A warm Solstice recipe appeared in the book.",
+      "startMessage": "The longest night of the year! Brew the warm Solstice Ember Brew before the night is over.",
       "successMessage": "Solstice Ember Brew! That will keep the dungeon warm all night.",
       "roomTint": "#FFD9B3",
       "recipe": {
@@ -21,14 +21,16 @@
           { "ingredient": "ember_root", "prep": "Heated" },
           { "ingredient": "sun_honey", "prep": "Raw" }
         ]
-      }
+      },
+      "shelf": ["ember_root", "sun_honey", "amber", "bog_berries"],
+      "laws": ["bog_berries>sun_honey", "amber>ember_root"]
     },
     {
       "id": "full-moon-night",
       "title": "Full Moon Night",
       "startUtc": "2026-11-23T00:00:00Z",
       "endUtc": "2027-01-15T00:00:00Z",
-      "startMessage": "The full moon is up! A special recipe appeared in the book: the Silver Moon Draught.",
+      "startMessage": "The full moon is up! Tonight's special is the Silver Moon Draught - and the moon brought new laws.",
       "successMessage": "Full Moon Night: you brewed the Silver Moon Draught!",
       "roomTint": "#B4C3FF",
       "recipe": {
@@ -43,7 +45,9 @@
           { "ingredient": "silver_dew", "prep": "Raw" },
           { "ingredient": "moonstone", "prep": "Sliced" }
         ]
-      }
+      },
+      "shelf": ["silver_dew", "moonstone", "nightbell", "star_essence", "frost_lily"],
+      "laws": ["nightbell>moonstone", "star_essence>silver_dew"]
     }
   ]
 }

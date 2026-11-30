@@ -33,7 +33,8 @@ namespace PotionLab.EditorTools
             SceneFactory.Sprite("Vignette", room, ArtFinder.FindSprite("fg_vignette"), 0f, 0f, 90);
             SceneFactory.Sprite("Counter", room, ArtFinder.FindSprite("fg_counter"), 2.35f, -3.075f, 30);
             SpriteRenderer lectern = SceneFactory.Sprite("Lectern", room, ArtFinder.FindSprite("prop_lectern_book"), -7.30f, -1.29f, 5);
-            MakeClickable(lectern.gameObject, context.data.recipeBookToggled);
+            // added as a service: the tutorial's arrow points at it
+            context.Add(MakeClickable(lectern.gameObject, context.data.recipeBookToggled, ClickKind.Lectern));
         }
 
         static void BuildCandles(GameData data)
@@ -47,6 +48,8 @@ namespace PotionLab.EditorTools
         static void BuildShelf(SceneContext context)
         {
             Transform shelf = SceneFactory.Group("Shelf");
+            // unlocks the ingredients each level uses
+            context.Add(shelf.gameObject.AddComponent<Shelf>());
             for (int i = 0; i < ArtCatalog.Ingredients.Length; i++)
             {
                 if (!context.data.ingredients.TryGetValue(ArtCatalog.Ingredients[i].id, out IngredientData ingredient)) continue;
@@ -94,7 +97,7 @@ namespace PotionLab.EditorTools
             liquid.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
             bubblesRenderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
             SpriteRenderer front = SceneFactory.Sprite("Front", station, ArtFinder.FindSprite("cauldron_front"), 0f, 0f, 43);
-            MakeClickable(front.gameObject, context.data.cauldronClicked);
+            MakeClickable(front.gameObject, context.data.cauldronClicked, ClickKind.Cauldron);
 
             var cauldron = context.Add(station.gameObject.AddComponent<Cauldron>());
             Wiring.Set(cauldron, "surface", liquid.transform);
@@ -137,10 +140,13 @@ namespace PotionLab.EditorTools
             Wiring.Set(spellBeam, "wandGlow", wandGlow);
         }
 
-        static void MakeClickable(GameObject go, GameEvent clicked)
+        static ClickTarget MakeClickable(GameObject go, GameEvent clicked, ClickKind kind)
         {
             SceneFactory.FitClickArea(go, 0.85f);
-            Wiring.Set(go.AddComponent<ClickTarget>(), "clicked", clicked);
+            var target = go.AddComponent<ClickTarget>();
+            Wiring.Set(target, "clicked", clicked);
+            Wiring.SetInt(target, "kind", (int)kind);
+            return target;
         }
     }
 }

@@ -16,6 +16,8 @@ namespace PotionLab.EditorTools
             }
             try
             {
+                EditorUtility.DisplayProgressBar("Potion Lab", "Painting the tutorial icons...", 0.02f);
+                IconPainter.PaintAll();
                 EditorUtility.DisplayProgressBar("Potion Lab", "Importing the art (a few minutes the first time)...", 0.05f);
                 SpriteSheetSlicer.ReimportAllArt();
                 for (int i = 0; i < ArtCatalog.Sheets.Length; i++)
@@ -39,6 +41,12 @@ namespace PotionLab.EditorTools
         public static void BuildLevelScene()
         {
             LevelSceneBuilder.Build();
+        }
+
+        [MenuItem("Potion Lab/Validate Levels", false, 30)]
+        public static void ValidateLevels()
+        {
+            LevelValidation.Run(true);
         }
 
         [MenuItem("Potion Lab/Add Live Ops to the Open Scene", false, 40)]

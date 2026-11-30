@@ -9,6 +9,8 @@ namespace PotionLab.EditorTools
         public AnimLibrary library;
         public readonly Dictionary<string, IngredientData> ingredients = new Dictionary<string, IngredientData>();
         public RecipeData[] recipes;
+        /// <summary>Every level, in file-name order (0_Tutorial, 1_Easy...).</summary>
+        public LevelData[] levels;
         public SpellData slice;
         public SpellData heat;
 
@@ -21,6 +23,11 @@ namespace PotionLab.EditorTools
         public GameEvent potionFailed;
         public TextEvent speech;
         public TextEvent journal;
+
+        // levels
+        public LevelEvent levelStarted;
+        public LevelEvent levelCompleted;
+        public GameEvent cauldronExploded;
 
         // live ops
         public LiveConfigEvent configLoaded;

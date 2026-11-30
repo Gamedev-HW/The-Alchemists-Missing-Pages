@@ -15,7 +15,10 @@ namespace PotionLab.EditorTools
         public Transform room;
         public BackButton backButton;
         public ShelfItem shelfItemPrefab;
+        public ExplosionEffect explosionPrefab;
         public Transform workSpot;
+        public LevelSession session;
+        public GuidedTutorial tutorial;
         public readonly List<MonoBehaviour> backHandlers = new List<MonoBehaviour>();
 
         public SceneContext(GameData data)
@@ -45,7 +48,11 @@ namespace PotionLab.EditorTools
                 { "potionFailed", data.potionFailed },
                 { "configLoaded", data.configLoaded },
                 { "roomMood", data.roomMood },
-                { "builtInConfig", data.builtInLiveConfig }
+                { "builtInConfig", data.builtInLiveConfig },
+                { "levelStarted", data.levelStarted },
+                { "levelCompleted", data.levelCompleted },
+                { "cauldronExploded", data.cauldronExploded },
+                { "shakeWhen", data.cauldronExploded }
             };
         }
     }

@@ -15,7 +15,10 @@ namespace PotionLab
         public LiveEvent[] events = new LiveEvent[0];
     }
 
-    /// <summary>A time-limited event: when it runs, what the student announces, the room's colour and a special recipe.</summary>
+    /// <summary>
+    /// A time-limited event, played as a special level in the level menu: when it runs, what the student says, the
+    /// room's colour, the recipe, and the level's shelf and laws.
+    /// </summary>
     [Serializable]
     public class LiveEvent
     {
@@ -26,9 +29,13 @@ namespace PotionLab
         public string endUtc;
         public string startMessage;
         public string successMessage;
-        [Tooltip("Hex colour that tints the room while the event runs, e.g. #B8C4FF. Empty = no change.")]
+        [Tooltip("Hex colour that tints the room in the event's level, e.g. #B8C4FF. Empty = no change.")]
         public string roomTint;
         public LiveRecipe recipe;
+        [Tooltip("The event level's shelf: ingredient ids. Empty = only the recipe's ingredients.")]
+        public string[] shelf = new string[0];
+        [Tooltip("The event level's Laws of the Cauldron, e.g. \"nightbell>moonstone\" (nightbell before moonstone).")]
+        public string[] laws = new string[0];
 
         public bool IsActive(DateTime nowUtc)
         {

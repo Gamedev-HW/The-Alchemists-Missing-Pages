@@ -3,11 +3,16 @@ using UnityEngine;
 
 namespace PotionLab
 {
-    /// <summary>TO THE POT: the held ingredient falls into the cauldron and becomes part of the potion.</summary>
+    /// <summary>
+    /// TO THE POT: the held ingredient falls into the cauldron and becomes part of the potion - unless it breaks one of
+    /// the level's Laws of the Cauldron (it went in after an ingredient it must come before): then the cauldron explodes.
+    /// </summary>
     public class DropIntoCauldron : ButtonAction
     {
         [SerializeField] Workbench workbench;
         [SerializeField] Cauldron cauldron;
+        [SerializeField] CauldronLaws laws;
+        [SerializeField] CauldronExplosion explosion;
         [SerializeField] StudentAnimator student;
         [SerializeField] EffectSpawner effects;
         [SerializeField] string castClip = "wizard_cast_pot";
@@ -39,6 +44,13 @@ namespace PotionLab
             Prep prep = held.Prep;
             workbench.Release();
             Destroy(held.gameObject);
+
+            OrderRule broken = laws != null ? laws.BrokenBy(ingredient) : null;
+            if (broken != null && explosion != null)
+            {
+                yield return explosion.Play(ingredient, broken);
+                yield break;
+            }
 
             bool intoLiquid = cauldron.HasLiquid;
             cauldron.AddIngredient(ingredient, prep);
