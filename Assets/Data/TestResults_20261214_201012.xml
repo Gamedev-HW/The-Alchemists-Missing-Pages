@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 17:49:59Z" end-time="2026-12-14 17:53:39Z" duration="219.9890252">
+  <test-suite type="TestSuite" id="1084" name="The Alchemist’s Missing Pages" fullname="The Alchemist’s Missing Pages" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-14 17:49:59Z" end-time="2026-12-14 17:53:39Z" duration="219.989025" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1075" name="PotionLab.PlayTests.dll" fullname="C:/Users/lior/Documents/gaming_course/The-Alchemists-Missing-Pages/Library/ScriptAssemblies/PotionLab.PlayTests.dll" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-14 17:49:59Z" end-time="2026-12-14 17:53:39Z" duration="219.988334" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="61380" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1076" name="PotionLab" fullname="PotionLab" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-14 17:49:59Z" end-time="2026-12-14 17:53:39Z" duration="219.987770" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1077" name="PlayTests" fullname="PotionLab.PlayTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-14 17:49:59Z" end-time="2026-12-14 17:53:39Z" duration="219.987230" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1065" name="Q1_PourSpeedTests" fullname="PotionLab.PlayTests.Q1_PourSpeedTests" classname="PotionLab.PlayTests.Q1_PourSpeedTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:49:59Z" end-time="2026-12-14 17:50:17Z" duration="17.303198" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1066" name="PourSpeed_ForTheSilverBand" fullname="PotionLab.PlayTests.Q1_PourSpeedTests.PourSpeed_ForTheSilverBand" methodname="PourSpeed_ForTheSilverBand" classname="PotionLab.PlayTests.Q1_PourSpeedTests" runstate="Runnable" seed="2005320967" result="Passed" start-time="2026-12-14 17:49:59Z" end-time="2026-12-14 17:50:17Z" duration="17.302256" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="3600000" />
+                <property name="Category" value="Playtest" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Potion Lab] Live config version 3 loaded from online.
+# Q1 - Pour speed
+
+**Question:** What pourSpeed lets a player with a normal reaction time stop inside the silver band 85-95% of the time?
+
+Silver band: 0.4 to 0.62 of the gauge. The game's pourSpeed now: 0.3. Bot: ApprenticeBot, 20 pours per row; it presses STOP one reaction time after the liquid reaches the band.
+
+| Player | Reaction time (s) | pourSpeed | In the band | Too much | Level reached: avg (min-max) |
+| --- | --- | --- | --- | --- | --- |
+| focused (PC) | 0.25 ± 0.05 | 0.3 | 100% | 0% | 0.49 (0.47-0.51) |
+| focused (PC) | 0.25 ± 0.05 | 0.45 | 100% | 0% | 0.52 (0.48-0.55) |
+| focused (PC) | 0.25 ± 0.05 | 0.6 | 100% | 0% | 0.57 (0.5-0.62) |
+| focused (PC) | 0.25 ± 0.05 | 0.75 | 60% | 40% | 0.6 (0.5-0.67) |
+| focused (PC) | 0.25 ± 0.05 | 0.9 | 20% | 80% | 0.65 (0.57-0.75) |
+| casual (phone) | 0.35 ± 0.1 | 0.3 | 100% | 0% | 0.52 (0.46-0.57) |
+| casual (phone) | 0.35 ± 0.1 | 0.45 | 95% | 5% | 0.56 (0.46-0.64) |
+| casual (phone) | 0.35 ± 0.1 | 0.6 | 60% | 40% | 0.61 (0.5-0.68) |
+| casual (phone) | 0.35 ± 0.1 | 0.75 | 25% | 75% | 0.67 (0.58-0.77) |
+| casual (phone) | 0.35 ± 0.1 | 0.9 | 5% | 95% | 0.75 (0.6-0.96) |
+
+**First answer:**
+- focused (PC): up to pourSpeed 0.6 it stays at least 90 % in the band.
+- casual (phone): up to pourSpeed 0.45 it stays at least 90 % in the band.
+- A speed where the focused player always hits but the casual one sometimes misses keeps the pour a small skill.
+
+_Game time per frame: 0.03 s. Times are game seconds._
+
+(saved to C:\Users\lior\Documents\gaming_course\The-Alchemists-Missing-Pages\PlaytestResults\Q1_PourSpeed.md)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1067" name="Q2_LawsTests" fullname="PotionLab.PlayTests.Q2_LawsTests" classname="PotionLab.PlayTests.Q2_LawsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:50:17Z" end-time="2026-12-14 17:51:39Z" duration="82.176084" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1068" name="Explosions_WhenThePlayerSkipsTheLaws" fullname="PotionLab.PlayTests.Q2_LawsTests.Explosions_WhenThePlayerSkipsTheLaws" methodname="Explosions_WhenThePlayerSkipsTheLaws" classname="PotionLab.PlayTests.Q2_LawsTests" runstate="Runnable" seed="1486070710" result="Passed" start-time="2026-12-14 17:50:17Z" end-time="2026-12-14 17:51:39Z" duration="82.173823" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="3600000" />
+                <property name="Category" value="Playtest" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+# Q2 - Laws of the Cauldron
+
+**Question:** How many explosions does a player who skips the Laws of the Cauldron cause in each level?
+
+Bot: ApprenticeBot that skips the laws (guesses each pair's order, learns from explosions), 8 runs per level.
+
+| Level | Laws | Recipes | Explosions per level: avg (min-max) | Brews per recipe: avg (min-max) | Fizzled brews | Completed |
+| --- | --- | --- | --- | --- | --- | --- |
+| Easy | 1 | 2 | 0.5 (0-1) | 1.25 (1-2) | 0 | 8/8 |
+| Medium | 3 | 2 | 1.88 (0-3) | 1.94 (1-3) | 0 | 8/8 |
+| Hard | 6 | 2 | 4.5 (1-6) | 3.25 (1-4) | 0 | 8/8 |
+
+**First answer:** average explosions per level without reading the laws: Easy 0.5, Medium 1.88, Hard 4.5.
+- With the laws read there are none (Q3 checks it), so every explosion here is the price of skipping them.
+- A rise from level to level means the number of laws per level (1, 3, 6) makes the laws matter more as it should.
+
+_Game time per frame: 0.03 s. Times are game seconds._
+
+(saved to C:\Users\lior\Documents\gaming_course\The-Alchemists-Missing-Pages\PlaytestResults\Q2_Laws.md)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1069" name="Q3_LevelLengthTests" fullname="PotionLab.PlayTests.Q3_LevelLengthTests" classname="PotionLab.PlayTests.Q3_LevelLengthTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:51:39Z" end-time="2026-12-14 17:52:10Z" duration="30.998863" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1070" name="LevelLength_ForAPlayerWhoKnowsWhatToDo" fullname="PotionLab.PlayTests.Q3_LevelLengthTests.LevelLength_ForAPlayerWhoKnowsWhatToDo" methodname="LevelLength_ForAPlayerWhoKnowsWhatToDo" classname="PotionLab.PlayTests.Q3_LevelLengthTests" runstate="Runnable" seed="2002789398" result="Passed" start-time="2026-12-14 17:51:39Z" end-time="2026-12-14 17:52:10Z" duration="30.996471" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="3600000" />
+                <property name="Category" value="Playtest" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+# Q3 - Level length
+
+**Question:** How long does each level take a player who knows what to do, and does it grow from level to level?
+
+Bot: ApprenticeBot that reads the recipe and the laws, focused timing, 4 runs per level.
+
+| Level | Recipes | Ingredients | Time in s: avg (min-max) | Button presses: avg | Pours past the band | Explosions | Completed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Tutorial | 1 | 2 | 27.52 (25.93-29.07) | 9 | 0 | 0 | 4/4 |
+| Easy | 2 | 6 | 57.35 (55.13-60.97) | 19 | 0 | 0 | 4/4 |
+| Medium | 2 | 8 | 75.06 (71.33-78.43) | 27 | 0 | 0 | 4/4 |
+| Hard | 2 | 11 | 93.49 (91.47-97.17) | 35 | 0 | 0 | 4/4 |
+
+**First answer:** average time per level for a player who knows what to do: Tutorial 0.46 min, Easy 0.96 min, Medium 1.25 min, Hard 1.56 min.
+- A new player needs longer (reading, experimenting): Q2 shows what skipping the laws adds.
+
+_Game time per frame: 0.03 s. Times are game seconds._
+
+(saved to C:\Users\lior\Documents\gaming_course\The-Alchemists-Missing-Pages\PlaytestResults\Q3_LevelLength.md)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1071" name="Q4_RandomPlayTests" fullname="PotionLab.PlayTests.Q4_RandomPlayTests" classname="PotionLab.PlayTests.Q4_RandomPlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:52:10Z" end-time="2026-12-14 17:53:25Z" duration="75.294129" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1072" name="RandomClicking_CanItWin" fullname="PotionLab.PlayTests.Q4_RandomPlayTests.RandomClicking_CanItWin" methodname="RandomClicking_CanItWin" classname="PotionLab.PlayTests.Q4_RandomPlayTests" runstate="Runnable" seed="969065985" result="Passed" start-time="2026-12-14 17:52:10Z" end-time="2026-12-14 17:53:25Z" duration="75.291932" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="3600000" />
+                <property name="Category" value="Playtest" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+# Q4 - Random clicking
+
+**Question:** What is the chance to brew a correct potion within 3 minutes of random clicking, and how often does the cauldron explode?
+
+Bot: RandomBot (a click every 0.2-0.8 s on anything clickable), 5 runs of 3 game minutes per level.
+
+| Level | Ingredients on the shelf | Runs with a correct potion | Levels completed | Clicks per minute | Fizzles per minute | Explosions per minute |
+| --- | --- | --- | --- | --- | --- | --- |
+| Easy | 4 | 0/5 | 0/5 | 66.57 | 1.06 | 0.27 (0-0.67) |
+| Medium | 8 | 0/5 | 0/5 | 62.38 | 0.4 | 0.27 (0-0.33) |
+| Hard | 12 | 0/5 | 0/5 | 61.68 | 0.27 | 0.33 (0-0.67) |
+
+**First answer:** chance of a correct potion within 3 minutes of random clicking: Easy 0%, Medium 0%, Hard 0%.
+- The explosions per minute show how often a careless player meets the Laws of the Cauldron the hard way.
+
+_Game time per frame: 0.03 s. Times are game seconds._
+
+(saved to C:\Users\lior\Documents\gaming_course\The-Alchemists-Missing-Pages\PlaytestResults\Q4_RandomPlay.md)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1073" name="Q5_TutorialTests" fullname="PotionLab.PlayTests.Q5_TutorialTests" classname="PotionLab.PlayTests.Q5_TutorialTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-14 17:53:25Z" end-time="2026-12-14 17:53:39Z" duration="14.214142" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1074" name="Tutorial_IsForcedEvenForRandomClicks" fullname="PotionLab.PlayTests.Q5_TutorialTests.Tutorial_IsForcedEvenForRandomClicks" methodname="Tutorial_IsForcedEvenForRandomClicks" classname="PotionLab.PlayTests.Q5_TutorialTests" runstate="Runnable" seed="211953761" result="Passed" start-time="2026-12-14 17:53:25Z" end-time="2026-12-14 17:53:39Z" duration="14.211872" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="3600000" />
+                <property name="Category" value="Playtest" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+[Potion Lab] Live config version 3 loaded from online.
+# Q5 - The forced tutorial
+
+**Question:** Does a player who clicks at random always finish the tutorial with no failure, and how long does it take next to one who follows the arrow?
+
+
+| Player | Finished | Time in s: avg (min-max) | Clicks: avg | Refused by the tutorial: avg | Failed potions | Explosions |
+| --- | --- | --- | --- | --- | --- | --- |
+| RandomBot | 5/5 | 71.29 (55.3-84.63) | 102.4 | 73.2 | 0 | 0 |
+| ApprenticeBot (follows the arrow) | 3/3 | 27.69 (26.67-28.27) | 13 | 0 | 0 | 0 |
+
+**First answer:** random clicking finished 5/5 runs with 0 failed potions and 0 explosions; it took 1.19 min against 0.46 min for the arrow-follower.
+- Every refused click is one the tutorial blocked: the arrow shakes and the student says to follow it.
+
+_Game time per frame: 0.03 s. Times are game seconds._
+
+(saved to C:\Users\lior\Documents\gaming_course\The-Alchemists-Missing-Pages\PlaytestResults\Q5_Tutorial.md)
+Saving results to: C:/Users/lior/AppData/LocalLow/DefaultCompany/The Alchemist’s Missing Pages\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
