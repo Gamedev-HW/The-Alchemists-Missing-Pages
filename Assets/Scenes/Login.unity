@@ -369,6 +369,7 @@ MonoBehaviour:
   statusText: {fileID: 1362315207}
   cloudProgress: {fileID: 1296099472}
   gameScene: PotionLab
+  fixedPassword: Potion#Lab2026
 --- !u!4 &254380202
 Transform:
   m_ObjectHideFlags: 0
@@ -1352,7 +1353,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d76045dbb675e134a947d6329100f280, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CloudProgress
+  levelStarted: {fileID: 11400000, guid: 165d300331b338f43af2aa5ec7981a5c, type: 2}
   levelCompleted: {fileID: 11400000, guid: 9d73c357082a9e442808b52be21b9306, type: 2}
+  potionFailed: {fileID: 11400000, guid: 09eed9566fcf27f44b716a31a09c7c0a, type: 2}
+  cauldronExploded: {fileID: 11400000, guid: 51619313e9aafaa4085c612ca13da77d, type: 2}
   levels:
   - {fileID: 11400000, guid: 1ec17656bb75f6c4d82e284719ec4997, type: 2}
   - {fileID: 11400000, guid: 48900408114a09a48ba82157ad5cf91e, type: 2}
