@@ -49,3 +49,7 @@ flowchart TD
 The race tracks `Waiting → Countdown → Running → Finished`, or `Aborted` if the match cannot continue. The countdown uses Fusion's tick-based timer. Once the winner is stored, additional completion messages cannot change the result. The race code checks that a sender occupies a seat and reports the next expected recipe number; repeated or skipped counts are rejected.
 
 This is a classroom competitive prototype for trusted players, not an anti-cheat tournament service. Each client judges the actual potion locally; a modified client could fabricate completion RPCs. Close finishes are resolved by the first valid finishing message processed by the state authority, so network latency can influence a very close result. An interrupted room is not migrated into a continuing competition.
+
+## Multiplayer Gameplay
+
+[Watch the gameplay video](https://github.com/Gamedev-HW/The-Alchemists-Missing-Pages/blob/main/WhatsApp%20Video%202026-12-27%20at%2022.07.59.mp4)
