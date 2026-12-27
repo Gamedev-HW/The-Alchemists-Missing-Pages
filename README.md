@@ -222,5 +222,3 @@ flowchart TD
 - [Level design](Level_Design.md)
 - [Market research](Market_Research.md)
 - [Live Ops configuration](LiveOps/live-config.json)
-
-The public links are retained from the supplied repository; their current availability and whether the published build matches this source revision should be verified before submission.
