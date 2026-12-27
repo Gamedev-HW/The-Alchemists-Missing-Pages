@@ -51,7 +51,7 @@ namespace PotionLab
         /// <summary>Opens the menu. Ignored while an action is playing, so a level can't change under a running spell.</summary>
         public void Open()
         {
-            if (!session.CanStart) return;
+            if (!session.CanStart || session.IsRaceActive) return;
             ShowLevels();
             resumeButton.SetActive(session.Current != null);
             menu.SetActive(true);

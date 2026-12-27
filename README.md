@@ -6,6 +6,16 @@ Explore the secrets of potion-making through an ancient spellbook with missing p
 
 [Play on itch.io](https://gamedev-hw.itch.io/the-alchemists-missing-pages) · [Interactive Twine story](https://gamedev-hw.github.io/The-Alchemists-Missing-Pages/story.html) · [Gameplay video](https://youtu.be/koTAmfx9TD0)
 
+## Multiplayer assignment — Potion Race
+
+The competitive multiplayer extension uses Photon Fusion 2 Shared Mode. Two players join a private room, brew the same two Easy-level recipes and race to finish first. Both clients see the shared countdown, scores and winner. Solo gameplay remains available.
+
+[Multiplayer design, setup, testing and submission instructions](Multiplayer_Assignment.md)
+
+[GitHub multiplayer branch (after push)](https://github.com/Gamedev-HW/The-Alchemists-Missing-Pages/tree/multiplayer) · **Multiplayer itch.io build: add the published URL here.**
+
+The separately distributed Fusion SDK and a Fusion App ID are required before enabling this mode. Follow the setup steps in the linked document.
+
 ## 1. Game concept and core loop
 
 The player is an alchemy student learning to brew potions from a damaged recipe book. Missing preparation instructions, ingredient ordering clues and stirring counts turn brewing into a deduction puzzle. The journal records feedback from experiments, allowing the player to refine subsequent attempts.

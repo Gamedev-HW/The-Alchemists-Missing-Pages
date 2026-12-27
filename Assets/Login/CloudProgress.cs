@@ -88,6 +88,14 @@ public class CloudProgress : MonoBehaviour
     async void OnLevelStarted(LevelData level)
     {
         StopClock();                       // a level left halfway keeps the time spent in it
+        // Multiplayer results are separate from the single-player playtest metrics.
+        var session = FindFirstObjectByType<LevelSession>();
+        if (session != null && session.IsRaceActive)
+        {
+            current = null;
+            await Save(new Dictionary<string, object> { { StatsKey, stats } });
+            return;
+        }
         current = StatsOf(level);
         current.starts++;
         clockStart = Time.unscaledTime;

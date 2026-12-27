@@ -1,0 +1,12 @@
+# ninja log v5
+97	372	8201062100556817	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	a75f7aec2887f437
+373	950	8201062105004844	G:/Homebrew Games/Unity/The-Alchemists-Missing-Pages/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/59726yr4/obj/arm64-v8a/libswappywrapper.so	37303333c3a15582
+44	1478	8201062111563702	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	a74aa5a7c0d9bda9
+33	1487	8201062111674132	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	af48044dd5a7fc08
+13	1517	8201062111890984	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	d884960d2d3c6a47
+65	1537	8201062112011496	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	c5c7f992a848b94c
+23	1705	8201062113990307	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	b0c576e6da6047eb
+54	1755	8201062114502123	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	7ddeb462f59009d6
+75	1759	8201062114552408	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	ed7a3a18c266a26c
+0	1840	8201062115341693	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	d8cc8e98839a84c1
+1840	1998	8201062116922336	G:/Homebrew Games/Unity/The-Alchemists-Missing-Pages/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/59726yr4/obj/arm64-v8a/libgame.so	4bc4d190b6c30d9e

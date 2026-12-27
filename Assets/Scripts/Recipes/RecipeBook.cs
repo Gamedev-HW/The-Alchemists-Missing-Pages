@@ -21,6 +21,8 @@ namespace PotionLab
         public bool IsFinished => recipes.Length > 0 && index >= recipes.Length;
         public int Number => Mathf.Min(index + 1, recipes.Length);
         public int Count => recipes.Length;
+        // Only Advance, called after a successful ServePotion, increments this count.
+        public int CompletedCount => index;
 
         /// <summary>Starts a new book (a level's recipes) from its first recipe.</summary>
         public void Load(IEnumerable<RecipeData> levelRecipes)

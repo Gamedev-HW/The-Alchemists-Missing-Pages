@@ -29,6 +29,12 @@ namespace PotionLab
             journal.Raised -= Add;
         }
 
+        public void Clear()
+        {
+            lines.Clear();
+            page.text = emptyText;
+        }
+
         void Add(string line)
         {
             lines.Insert(0, line);

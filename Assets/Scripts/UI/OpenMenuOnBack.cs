@@ -14,6 +14,7 @@ namespace PotionLab
 
         public bool TryHandleBack()
         {
+            if (session.IsRaceActive) return true; // Esc must not open a menu or quit during a race.
             if (levelMenu.IsOpen || session.Current == null) return false;
             levelMenu.Open();
             return true;
