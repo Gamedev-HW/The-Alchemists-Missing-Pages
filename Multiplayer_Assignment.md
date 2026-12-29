@@ -52,4 +52,4 @@ This is a classroom competitive prototype for trusted players, not an anti-cheat
 
 ## Multiplayer Gameplay
 
-[Watch the gameplay video](https://github.com/Gamedev-HW/The-Alchemists-Missing-Pages/blob/main/WhatsApp%20Video%202026-12-27%20at%2022.07.59.mp4)
+[Watch the gameplay video](https://github.com/Gamedev-HW/The-Alchemists-Missing-Pages/blob/multiplayer/WhatsApp%20Video%202026-12-27%20at%2022.07.59.mp4)
